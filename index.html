@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTTN3133 Secure Programming e-Portfolio | Siti Nur Adlina</title>
+  <style>
+    :root {
+      --bg-main: #fff6f9;
+      --bg-card: #ffffff;
+      --bg-soft: #fde8ef;
+      --pink-primary: #d95d88;
+      --pink-dark: #b33f68;
+      --pink-light: #f8c6d8;
+      --pink-border: #f3d2de;
+      --text-main: #2f2429;
+      --text-muted: #6b5660;
+      --shadow: 0 8px 24px rgba(217, 93, 136, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--pink-border);
+      box-shadow: 0 2px 12px rgba(217, 93, 136, 0.08);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--pink-dark);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--bg-soft);
+      color: var(--pink-dark);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--pink-dark);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
+      font-size: 0.98rem;
+    }
+
+    /* Hero / Home Section */
+    .hero {
+      background: linear-gradient(135deg, #ffe3ed 0%, #fff8fb 100%);
+      border: 1px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--pink-primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.3rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--pink-border);
+      font-size: 0.94rem;
+    }
+
+    .hero-meta div strong {
+      color: var(--pink-dark);
+    }
+
+    .hero-actions {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--pink-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--pink-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--pink-dark);
+      border: 1.5px solid var(--pink-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--pink-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .member-card {
+      background: #fffafc;
+      border: 1px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .member-role {
+      display: inline-block;
+      background-color: var(--bg-soft);
+      color: var(--pink-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .member-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: var(--text-main);
+    }
+
+    .member-matric {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .member-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Vulnerability Fix Cards */
+    .project-header-card {
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #fff2f7 100%);
+    }
+
+    .flaw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .flaw-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flaw-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background-color: var(--bg-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .flaw-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .flaw-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background-color: var(--bg-soft);
+      border: 1px dashed var(--pink-primary);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .reflection-box {
+      background-color: #fff8fb;
+      border-left: 3.5px solid var(--pink-primary);
+      padding: 0.85rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.89rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    /* Skills Pills */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skill-pill {
+      background-color: #ffffff;
+      border: 1.5px solid var(--pink-light);
+      color: var(--pink-dark);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(217, 93, 136, 0.06);
+    }
+
+    /* Resources List */
+    .resource-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .resource-list li {
+      padding-left: 1.2rem;
+      position: relative;
+      font-size: 0.94rem;
+    }
+
+    .resource-list li::before {
+      content: "•";
+      color: var(--pink-primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: #ffffff;
+      border-top: 1px solid var(--pink-border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--pink-dark);
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 1.6rem;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="#home" class="nav-brand">Adlina | TTTN3133 e-Portfolio</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#scenario">Scenario &amp; Team</a></li>
+        <li><a href="#projects">Projects &amp; Fixes</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="hero">
+      <span class="badge">TTTN3133 SECURE PROGRAMMING</span>
+      <h1>SITI NUR ADLINA BINTI ABDUL AZIZ</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">
+        Security Audit &amp; Vulnerability Remediation Portfolio — HealthTech Global Telehealth Platform
+      </p>
+
+      <div class="hero-meta">
+        <div><strong>Matric No:</strong> A216479</div>
+        <div><strong>Programme:</strong> Bachelor of Computer Science with Honours</div>
+        <div><strong>Faculty:</strong> Faculty of Information Science and Technology (FTSM)</div>
+        <div><strong>University:</strong> Universiti Kebangsaan Malaysia (UKM)</div>
+        <div><strong>Group Name:</strong> Kawan Kawan Soman</div>
+        <div><strong>Instructor:</strong> Ts. Dr. Nur Hanis Sabrina Binti Suhaimi</div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          View Project on GitHub
+        </a>
+        <a href="#projects" class="btn btn-outline">Explore 6 Security Fixes</a>
+      </div>
+    </section>
+
+    <!-- Scenario & Team Section -->
+    <section id="scenario">
+      <h2 class="section-title">Scenario &amp; Group Members</h2>
+      <p class="section-subtitle">
+        Audit scope, threat modeling context, and team task allocation for Group <strong>Kawan Kawan Soman</strong>.
+      </p>
+
+      <div class="card">
+        <h3 style="color: var(--pink-dark); margin-bottom: 0.5rem;">Project Scenario: HealthTech Global Telehealth Platform</h3>
+        <p style="margin-bottom: 1.2rem;">
+          HealthTech Global is a Node.js and Express web portal designed to manage patient profiles, clinical searches, prescription notes, laboratory report uploads, and external pharmacy integrations. During a white-box security audit of the baseline prototype, six critical OWASP API and Web vulnerabilities exposing Personally Identifiable Information (PII) and Protected Health Information (PHI) were identified, exploited, and systematically remediated inside a unified secure architecture.
+        </p>
+
+        <div class="team-grid">
+          <div class="member-card">
+            <span class="member-role">Member 1 • Team Lead &amp; Access Control</span>
+            <h3>SITI NUR ADLINA BINTI ABDUL AZIZ</h3>
+            <div class="member-matric">Matric: A216479</div>
+            <p>
+              Led Level 1 DFD &amp; STRIDE threat modeling, initialized the unified <code>secure-app/</code> architecture, and remediated <strong>Flaw 1 (BOLA / IDOR)</strong> by enforcing Role-Based Access Control (RBAC) and record ownership verification.
+            </p>
+          </div>
+
+          <div class="member-card">
+            <span class="member-role">Member 2 • Input Validation &amp; Injection Defense</span>
+            <h3>MUHAMMAD NUQMAN HAKIM BIN MOHD AINI</h3>
+            <div class="member-matric">Matric: A216383</div>
+            <p>
+              Remediated <strong>Flaw 2 (SQL Injection)</strong> in the clinical search endpoint using parameterized queries and mitigated <strong>Flaw 3 (Stored XSS)</strong> in prescription notes via input sanitization and output encoding.
+            </p>
+          </div>
+
+          <div class="member-card">
+            <span class="member-role">Member 3 • File Security &amp; Error Hardening</span>
+            <h3>MUHAMMAD DINIY BIN ZAMANI</h3>
+            <div class="member-matric">Matric: A216664</div>
+            <p>
+              Secured <strong>Flaw 4 (Unrestricted File Upload)</strong> using strict MIME/extension allowlisting, size limits, and randomized filenames, and fixed <strong>Flaw 5A (Verbose Stack Trace Leaks)</strong> with centralized error handling.
+            </p>
+          </div>
+
+          <div class="member-card">
+            <span class="member-role">Member 4 • Secrets &amp; API Gateway Security</span>
+            <h3>SOMAN A/L KANNALAN</h3>
+            <div class="member-matric">Matric: A216773</div>
+            <p>
+              Eliminated <strong>Flaw 5B (Hardcoded Secrets)</strong> by migrating credentials in <code>configdb.js</code> to environment variables (<code>.env</code>) and hardened <strong>Flaw 6 (External Pharmacy API)</strong> with partner authentication and restricted CORS.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & 6 Vulnerability Fixes Section -->
+    <section id="projects">
+      <h2 class="section-title">Project &amp; Vulnerability Remediation Demos</h2>
+      <p class="section-subtitle">
+        Before-and-after exploit demonstrations and secure coding patches across all six HealthTech vulnerabilities.
+      </p>
+
+      <div class="card project-header-card">
+        <h3 style="color: var(--pink-dark); margin-bottom: 0.4rem;">HealthTech Global — Secure Web &amp; API Hardening</h3>
+        <p style="font-size: 0.94rem; color: var(--text-muted); margin-bottom: 1rem;">
+          <strong>Problem Statement:</strong> The initial HealthTech telehealth prototype lacked object-level authorization, query parameterization, HTML sanitization, upload validation, secret management, and partner API access controls—putting sensitive patient diagnoses and national IDs at severe risk of breach.
+        </p>
+        <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          View Source Code on GitHub
+        </a>
+      </div>
+
+      <div class="flaw-grid">
+        <!-- Flaw 1 -->
+        <article class="card flaw-card">
+          <div>
+            <span class="flaw-tag">Fix 1 • Member 1 (Adlina)</span>
+            <h3>Broken Object Level Authorization (BOLA / IDOR)</h3>
+            <p class="flaw-desc">
+              <strong>Endpoint:</strong> <code>GET /api/v1/patients/:id/profile</code><br />
+              Enforced strict RBAC and ownership validation (<code>req.user.id === requestedPatientId</code>) so authenticated patients can no longer enumerate and view other patients' IC numbers and diagnoses.
+            </p>
+            <div class="video-wrapper">
+              <!-- Replace VIDEO_ID_1 with your unlisted YouTube embed ID -->
+              <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID_1"
+                title="Fix 1 BOLA IDOR Demonstration Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="reflection-box">
+              <strong>Reflection:</strong> Implementing object-level ownership checks taught me that authentication alone does not protect user data; every endpoint returning sensitive records must verify that the requester actually owns the target resource.
+            </div>
+          </div>
+          <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main/secure-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            View Fix on GitHub
+          </a>
+        </article>
+
+        <!-- Flaw 2 -->
+        <article class="card flaw-card">
+          <div>
+            <span class="flaw-tag">Fix 2 • Member 2 (Nuqman)</span>
+            <h3>SQL Injection in Clinical Search</h3>
+            <p class="flaw-desc">
+              <strong>Endpoint:</strong> <code>GET /api/v1/clinical/search</code><br />
+              Replaced raw string concatenation in database queries with parameterized prepared statements and strict input validation to neutralize <code>' OR '1'='1</code> injection payloads.
+            </p>
+            <div class="video-wrapper">
+              <!-- Replace VIDEO_ID_2 with your unlisted YouTube embed ID -->
+              <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID_2"
+                title="Fix 2 SQL Injection Demonstration Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="reflection-box">
+              <strong>Reflection:</strong> Separating user-supplied search strings from SQL command structure demonstrated how parameterized queries completely prevent attackers from altering query logic or dumping restricted clinical records.
+            </div>
+          </div>
+          <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main/secure-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            View Fix on GitHub
+          </a>
+        </article>
+
+        <!-- Flaw 3 -->
+        <article class="card flaw-card">
+          <div>
+            <span class="flaw-tag">Fix 3 • Member 2 (Nuqman)</span>
+            <h3>Stored Cross-Site Scripting (XSS)</h3>
+            <p class="flaw-desc">
+              <strong>Endpoint:</strong> <code>POST /api/v1/prescriptions</code><br />
+              Sanitized incoming prescription notes prior to storage and applied context-aware HTML escaping upon rendering to block malicious <code>&lt;script&gt;</code> execution in victim browsers.
+            </p>
+            <div class="video-wrapper">
+              <!-- Replace VIDEO_ID_3 with your unlisted YouTube embed ID -->
+              <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID_3"
+                title="Fix 3 Stored XSS Demonstration Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="reflection-box">
+              <strong>Reflection:</strong> Securing persistent user input highlighted the danger of trusting rich text fields, reinforcing why both server-side sanitization and proper HTML output encoding are essential against session hijacking.
+            </div>
+          </div>
+          <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main/secure-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            View Fix on GitHub
+          </a>
+        </article>
+
+        <!-- Flaw 4 -->
+        <article class="card flaw-card">
+          <div>
+            <span class="flaw-tag">Fix 4 • Member 3 (Diniy)</span>
+            <h3>Unrestricted File Upload</h3>
+            <p class="flaw-desc">
+              <strong>Endpoint:</strong> <code>POST /api/v1/lab-reports/upload</code><br />
+              Restricted uploads strictly to <code>.pdf</code>, <code>.jpg</code>, and <code>.png</code> via MIME-type and extension allowlisting, enforced file size limits, and randomized stored filenames.
+            </p>
+            <div class="video-wrapper">
+              <!-- Replace VIDEO_ID_4 with your unlisted YouTube embed ID -->
+              <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID_4"
+                title="Fix 4 Unrestricted File Upload Demonstration Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="reflection-box">
+              <strong>Reflection:</strong> Hardening the lab upload service showed how easily attackers can upload executable scripts or malicious HTML files when servers fail to validate MIME types and rename uploaded files safely.
+            </div>
+          </div>
+          <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main/secure-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            View Fix on GitHub
+          </a>
+        </article>
+
+        <!-- Flaw 5 -->
+        <article class="card flaw-card">
+          <div>
+            <span class="flaw-tag">Fix 5 • Members 3 &amp; 4 (Diniy &amp; Soman)</span>
+            <h3>Stack Trace Leaks &amp; Hardcoded Secrets</h3>
+            <p class="flaw-desc">
+              <strong>Targets:</strong> Global Error Middleware &amp; <code>configdb.js</code><br />
+              Replaced verbose error responses with generic JSON messages while moving hardcoded database passwords, JWT secrets, and AWS keys into environment variables (<code>.env</code>).
+            </p>
+            <div class="video-wrapper">
+              <!-- Replace VIDEO_ID_5 with your unlisted YouTube embed ID -->
+              <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID_5"
+                title="Fix 5 Stack Trace and Hardcoded Secrets Demonstration Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="reflection-box">
+              <strong>Reflection:</strong> Removing plaintext credentials from source code and suppressing internal stack traces emphasized defense-in-depth by preventing reconnaissance leaks both in runtime errors and Git repositories.
+            </div>
+          </div>
+          <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main/secure-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            View Fix on GitHub
+          </a>
+        </article>
+
+        <!-- Flaw 6 -->
+        <article class="card flaw-card">
+          <div>
+            <span class="flaw-tag">Fix 6 • Member 4 (Soman)</span>
+            <h3>Broken Partner Auth &amp; Wildcard CORS</h3>
+            <p class="flaw-desc">
+              <strong>Endpoint:</strong> <code>GET /api/v1/external/pharmacy</code><br />
+              Enforced API key authentication for external pharmacy partners and replaced wildcard <code>Access-Control-Allow-Origin: *</code> with a strict origin allowlist.
+            </p>
+            <div class="video-wrapper">
+              <!-- Replace VIDEO_ID_6 with your unlisted YouTube embed ID -->
+              <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID_6"
+                title="Fix 6 External Pharmacy API Auth and CORS Demonstration Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="reflection-box">
+              <strong>Reflection:</strong> Securing B2B API integrations demonstrated how permissive CORS policies and unauthenticated endpoints allow unauthorized third-party websites to silently exfiltrate sensitive prescription data.
+            </div>
+          </div>
+          <a href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main/secure-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            View Fix on GitHub
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Overall Reflection Section -->
+    <section id="reflection">
+      <h2 class="section-title">Reflection &amp; Learning Journey</h2>
+      <p class="section-subtitle">Key takeaways from auditing and hardening a full-stack healthcare application.</p>
+      <div class="card">
+        <p style="margin-bottom: 0.9rem;">
+          Completing this TTTN3133 Secure Programming project bridged the gap between theoretical threat modeling and hands-on secure software engineering. By first mapping data flows and trust boundaries using a Level 1 DFD and STRIDE matrix, our team was able to pinpoint exactly how untrusted user inputs crossed into sensitive clinical databases and configuration stores.
+        </p>
+        <p>
+          Working collaboratively on a unified codebase reinforced the importance of defensive coding practices—such as least-privilege authorization, parameterized queries, strict file validation, and secret externalization—to safeguard patient privacy in compliance with Malaysia's Personal Data Protection Act (PDPA) and OWASP security standards.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills & Tech Stack Section -->
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Tech Stack</h2>
+      <p class="section-subtitle">Technologies, security frameworks, and defensive techniques applied in this project.</p>
+      <div class="skills-container">
+        <span class="skill-pill">Node.js &amp; Express.js</span>
+        <span class="skill-pill">JavaScript (ES6+)</span>
+        <span class="skill-pill">HTML5 &amp; CSS3</span>
+        <span class="skill-pill">OWASP Top 10 &amp; API Security</span>
+        <span class="skill-pill">STRIDE Threat Modeling</span>
+        <span class="skill-pill">Level 1 Data Flow Diagrams (DFD)</span>
+        <span class="skill-pill">BOLA / IDOR Mitigation (RBAC)</span>
+        <span class="skill-pill">SQL Injection Prevention</span>
+        <span class="skill-pill">Stored XSS Sanitization</span>
+        <span class="skill-pill">Secure File Upload (Multer)</span>
+        <span class="skill-pill">Environment Secret Management (.env)</span>
+        <span class="skill-pill">CORS Policy Hardening</span>
+        <span class="skill-pill">Git &amp; GitHub Pages</span>
+      </div>
+    </section>
+
+    <!-- Resources & Acknowledgements Section -->
+    <section id="resources">
+      <h2 class="section-title">Resources &amp; Acknowledgements</h2>
+      <p class="section-subtitle">Libraries, security standards, and tools supporting this e-Portfolio and audit.</p>
+      <div class="card">
+        <ul class="resource-list">
+          <li><strong>Backend Frameworks &amp; Libraries:</strong> Node.js, Express.js, Multer (multipart file handling), dotenv (environment configuration), and cors middleware.</li>
+          <li><strong>Security Standards &amp; References:</strong> OWASP Top 10 Web Application Security Risks, OWASP API Security Top 10 (API1:2023 BOLA, API2:2023 Broken Authentication, API8:2023 Security Misconfiguration), CWE/SANS Top 25, and Malaysia Personal Data Protection Act (PDPA 2010).</li>
+          <li><strong>Diagramming &amp; Hosting Tools:</strong> Diagrams.net (Draw.io) for Yourdon &amp; DeMarco Level 1 DFD modeling, YouTube (Unlisted) for exploit/remediation demonstrations, and GitHub Pages for static portfolio deployment.</li>
+          <li><strong>AI Assistance Acknowledgement:</strong> Generative AI (Gemini) was utilized as a collaborative engineering assistant to structure the responsive single-file HTML/CSS e-Portfolio template, refine technical security audit terminology, and verify STRIDE threat matrix mappings.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 <strong>SITI NUR ADLINA BINTI ABDUL AZIZ (A216479)</strong> • Group <strong>Kawan Kawan Soman</strong><br />
+      TTTN3133 Secure Programming • Faculty of Information Science and Technology (FTSM), Universiti Kebangsaan Malaysia (UKM)
+    </p>
+  </footer>
+
+</body>
+</html>
